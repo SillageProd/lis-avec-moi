@@ -87,9 +87,9 @@ def icone(taille):
     d.text((T/2, T/2), "Aa", font=f, fill="#243057", anchor="mm")
     return im.resize((taille, taille), Image.LANCZOS)
 
-# édition famille (FR) : le service worker laisse l'édition NL à son propre service worker
+# édition famille (FR) : le service worker laisse l'édition NL à son propre service worker, et le guide d'installation (/guide/) au réseau
 construire(site, source, "Lis avec moi", "fr", "lis-avec-moi",
-           exclure='\n  if (url.origin === self.location.origin && url.pathname.includes("/nl/")) return;')
+           exclure='\n  if (url.origin === self.location.origin && (url.pathname.includes("/nl/") || url.pathname.includes("/guide/"))) return;')
 
 # édition partage (NL) : sans le Sheet de l'école ni le code de synchronisation
 nl = remplacer(source, 'const EDITION = "famille";', 'const EDITION = "partage";')
@@ -98,5 +98,6 @@ nl = remplacer(nl, 'content="Lis avec moi"', 'content="Lees met mij"')
 nl = re.sub(r'const LIEN_SHEET_ECOLE = "[^"]*";', 'const LIEN_SHEET_ECOLE = "";', nl)
 nl = re.sub(r'const CODE_SYNCHRO = "(?:[^"\\]|\\.)*";', 'const CODE_SYNCHRO = "";', nl)
 assert "1EfFFQNCYZ1uqT7OIEDxHxz28Mjmj7JtSmtxUtvzAKz8" not in nl and "doPost" not in nl
-construire(site / "nl", nl, "Lees met mij", "nl-BE", "lees-met-mij")
+construire(site / "nl", nl, "Lees met mij", "nl-BE", "lees-met-mij",
+           exclure='\n  if (url.origin === self.location.origin && url.pathname.includes("/gids/")) return;')
 print("ok", version, "v" + numero)

@@ -3,6 +3,7 @@
 Petite app pour aider les enfants (4 à 8 ans) à lire les mots et les lettres vus à l'école.
 Adresse : https://sillageprod.github.io/lis-avec-moi/ (édition néerlandaise : https://sillageprod.github.io/lis-avec-moi/nl/).
 Elle s'installe sur iPad et iPhone depuis Safari : **Partager → Sur l'écran d'accueil**.
+Guide d'installation pas à pas (iPhone, iPad, Android) : https://sillageprod.github.io/lis-avec-moi/guide/ (néerlandais : https://sillageprod.github.io/lis-avec-moi/nl/gids/). Il est produit par `source/guide/build.py`.
 
 - Jusqu'à 6 profils, sans mot de passe.
 - Mode **Timer** (30 s à 5 min) et mode **Normal** (25, 50, 75, 100 mots ou tous).
